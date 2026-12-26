@@ -51,14 +51,14 @@
     <p>671 ISINs monitored &nbsp;|&nbsp; Corporate Actions + News & Events</p>
   </div>
   <div class="updated">
-    Last updated<br><strong>25 Dec 2026 10:53</strong><br><br>
+    Last updated<br><strong>26 Dec 2026 10:24</strong><br><br>
     <button class="refresh-btn" onclick="location.reload()">Refresh</button>
   </div>
 </div>
 
 <div class="tab-nav">
   <button class="tab-btn active" id="btn-ca" onclick="switchTab('ca', this)">
-    Corporate Actions &nbsp;<span style="background:rgba(255,255,255,0.25);border-radius:10px;padding:1px 7px;font-size:10px;">0</span>
+    Corporate Actions &nbsp;<span style="background:rgba(255,255,255,0.25);border-radius:10px;padding:1px 7px;font-size:10px;">3</span>
   </button>
   <button class="tab-btn" id="btn-news" onclick="switchTab('news', this)">
     News &amp; Events
@@ -70,7 +70,7 @@
 
 <div class="stats">
   <div class="stat-card" style="border-left-color:#DC3545;">
-    <div class="val" style="color:#DC3545;">0</div>
+    <div class="val" style="color:#DC3545;">2</div>
     <div class="lbl">Urgent (within 10 days)</div>
   </div>
   <div class="stat-card" style="border-left-color:#DC3545;background:#FFF5F5;">
@@ -78,7 +78,7 @@
     <div class="lbl">Recently Missed (last 14 days)</div>
   </div>
   <div class="stat-card" style="border-left-color:#0D6EFD;">
-    <div class="val">0</div>
+    <div class="val">3</div>
     <div class="lbl">Total Actions</div>
   </div>
   <div class="stat-card" style="border-left-color:#198754;">
@@ -86,7 +86,7 @@
     <div class="lbl">ISINs Monitored</div>
   </div>
   <div class="stat-card" style="border-left-color:#6F42C1;">
-    <div class="val">0</div>
+    <div class="val">2</div>
     <div class="lbl">Action Types</div>
   </div>
 </div>
@@ -94,7 +94,7 @@
 <div class="section">
   <div class="section-header">
     <h2>All Corporate Actions</h2>
-    <span style="font-size:12px;color:#888;">0 records</span>
+    <span style="font-size:12px;color:#888;">3 records</span>
   </div>
   <div class="search-bar">
     <input type="text" id="caSearch" placeholder="Search by stock name, ISIN, or action type..." onkeyup="filterCaTable()">
@@ -102,9 +102,36 @@
   <div class="filters">
     <span>Filter:</span>
     <button onclick="filterCa('ALL')" style="margin:3px;padding:5px 12px;border:1px solid #1F3864;border-radius:20px;background:#1F3864;color:white;cursor:pointer;font-size:12px;">All</button>
-    
+    <button onclick="filterCa('Interim Dividend')" style="margin:3px;padding:5px 12px;border:1px solid #ddd;border-radius:20px;background:#fff;cursor:pointer;font-size:12px;">Interim Dividend</button><button onclick="filterCa('Rights Issue')" style="margin:3px;padding:5px 12px;border:1px solid #ddd;border-radius:20px;background:#fff;cursor:pointer;font-size:12px;">Rights Issue</button>
   </div>
-  <div class="no-data">No corporate actions due in the next 30 days.</div>
+  <table><thead><tr><th>#</th><th>Stock Name</th><th>ISIN</th><th>Action</th><th>Key Date</th><th>Days Left</th><th>Details</th></tr></thead><tbody id="caTableBody">
+            <tr style="background:#FFF8E1">
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">1</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:600;">NOVARTIS INDIA LIMITED</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;font-family:monospace;">INE234A01025</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#D1E7DD;color:#198754;border:1px solid #198754;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;">Rights Issue</span></td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;">~26 Dec 2026</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:700;color:#DC3545;">0d</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#666;">Rights 5:12 @ Premium Rs 855/- | Record 11 Nov 2026 · subscription likely OPEN — est. close 26 Dec 2026 (verify dates) <a href="https://www.nseindia.com/get-quotes/equity?symbol=EVONILE&tab=corp_info" target="_blank" rel="noopener" style="color:#198754;font-weight:600;white-space:nowrap;">verify ↗</a></td>
+            </tr>
+            <tr style="background:#FFF8E1">
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">2</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:600;">INDIAN OIL CORPORATION</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;font-family:monospace;">INE242A01010</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;">Interim Dividend</span></td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;">30 Dec 2026</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:700;color:#DC3545;">4d</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#666;">Interim Dividend - Rs 3 Per Share</td>
+            </tr>
+            <tr style="background:#FFFFFF">
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">3</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:600;">CAMLIN FINE SCIENCES</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;font-family:monospace;">INE052I01032</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#D1E7DD;color:#198754;border:1px solid #198754;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;">Rights Issue</span></td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;">~02 Feb 2027</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;font-weight:700;color:#198754;">38d</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#666;">Rights 51:290 @ Premium Rs 73/- | Record 19 Dec 2026 · subscription likely OPEN — est. close 02 Feb 2027 (verify dates) <a href="https://www.nseindia.com/get-quotes/equity?symbol=CAMLINFINE&tab=corp_info" target="_blank" rel="noopener" style="color:#198754;font-weight:600;white-space:nowrap;">verify ↗</a></td>
+            </tr></tbody></table>
 </div>
 
 </div><!-- /tab-ca -->
@@ -122,11 +149,11 @@
     <div class="label">MEDIUM Impact</div>
   </div>
   <div class="impact-card low" onclick="filterNews('LOW')">
-    <div class="count" style="color:#0D6EFD;">11</div>
+    <div class="count" style="color:#0D6EFD;">6</div>
     <div class="label">LOW Impact</div>
   </div>
   <div class="impact-card" style="border-left:4px solid #198754;cursor:default;">
-    <div class="count" style="color:#198754;">11</div>
+    <div class="count" style="color:#198754;">6</div>
     <div class="label">Total Items</div>
   </div>
 </div>
@@ -134,7 +161,7 @@
 <div class="section" style="margin-top:8px;">
   <div class="section-header">
     <h2>News &amp; Events</h2>
-    <span style="font-size:12px;color:#888;">Last 48 hours &nbsp;|&nbsp; 11 items</span>
+    <span style="font-size:12px;color:#888;">Last 48 hours &nbsp;|&nbsp; 6 items</span>
   </div>
   <div class="search-bar">
     <input type="text" id="newsSearch" placeholder="Search headlines, sectors, categories..." onkeyup="filterNewsTable()">
@@ -162,8 +189,8 @@
             </tr>
             <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#F9F9F9">
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">2</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">24/12/2026 17:57</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YampiQS1ZVEFBaF9PbU1mcGROYjRFQzBtVXY2M1FYY3U0Vm0xSmhrbjFfT1g0NXVuVC1FbDhZUVRNbWdiRUFqaHhOVm16dmxibHBINA?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">National Stock Exchange of Ind Share Price - Live NSE Stock Price & Chart - Upstox</a></td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">26/12/2026 11:27</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOGFVQ3JxOFdVd0pqQW5HVVA3ZmxXNzliQnppTGFZc0xIemQxTkFoeHIySmtZRHcyY3Z2aFVmZlE3ZTVoUWp3MWFxaEw1Z2xYc0U2VGlGUU1wRGxGbGhTU0xoaVRpS3pGd0c3Z3VFZEpBZFEyVnZ4ZUZvX2RwcWozVklId09TLTFYSzdaenUzUFU3Nlk3ekZjTHBLektSU1pwTGpWM1YzY3FRN1pnb2stLU5IaVNkSE1remtxN29peTg?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Arman Financial Services ARMANFIN Trading Window Closure - Kalkine India</a></td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Financial Services</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">14 holdings</td>
@@ -171,33 +198,15 @@
             </tr>
             <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#FFFFFF">
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">3</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">23/12/2026 16:23</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxQbW5vYmRod0ZZVFVKRFVhMkpWOHI4dmdRYnNCNkVfWjdHYkRLakVrY3FEcmR3OTVuMEs4ekg5eEE3cWlYV3lpXzdnRWh5bzZlV0tVVzJlQTVGOVdLQ3VsaVlXQTk3U1NlSmMxNUlhem5fM0N5cGllYjVtRVlEeXhWd0cxelcxay1kbV9zZlRnaVp2S2RRejZoNEtUMWN4Sno0ZERNakJWZFFnUkkwME9ldy1VTXFldm1EREktSnA2eElpRHZTUmfSAcsBQVVfeXFMT3lNRGNTdE1HUDlsd0ZYTDlzT0tlVHFsX245d2JRTW83ZFZrWG4wampTSnZQQkpKdEFxTFdIYnNDLTR4UkhBM3ZZMnFqSlNjakNiWkFNYy15c1ZiZ0VvR1hoN09JbjRHQXg2Vjg3TER1MUxZUnFaN00tSkF4S1Y3WnkxS0k4YXlsWGc2THliTkFxSl9MOVhhWk0wenpPV0tMQkZhcTZsbzl2VGd5RzVfYnpVX0Rfd0ZTRVVkUEowOUNhZENQeTRuYy1jMzg?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Why Monsoon Pabrai is betting on India's financialisation story through NSE and Motilal Oswal - CNBC TV18</a></td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Financial Services</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">14 holdings</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
-            </tr>
-            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#F9F9F9">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">4</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">24/12/2026 05:18</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTFBRd0p4dkl6S2EwYXJzZnVGLWQ0UFpJeVUzQUt4X3BjRjdxS1daMDE2SDFUWGp2STAzWHpVc2c0bng4cU1Ebko5QzVaMVQ0Ml9qS1V3WWVhTmpwZ1RObnRJNXd5LXhiczRxV3l2clhFUlo?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Oracle Financial Services Share Price - Live NSE: OFSS Stock Price & Chart - Upstox</a></td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Financial Services</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">14 holdings</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
-            </tr>
-            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#FFFFFF">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">5</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">25/12/2026 08:42</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxNYjNRbmpvOFd6djRVZkRzZ1FSUmhZb0d0LXIzQkxta3ktbVJSSGtxTVZEU0lMQnZja3piVnVYLUU4YjVnbjVwQVVQMUJ6MUdiRmlmYzRIYnQwWVNRYTUwZkJPQ3J0Ulgza2ZDQmhYQ1c2YmR4bk50enBOOVp5empPODBZZ3NIX1ByQUpnQS1ZQ2lCVXI4N1RWTDhUWUJDdm1PUVI5XzB0Q1NuTmFmWUlFbHVsNTNFeXdjS2piajNvRGQtWFNwM1BKdjdyRWNkaERFV2JLRkpCQXVqMnBZSEFB0gHfAUFVX3lxTE1iM1Fuam84V3p2NFVmRHNnUVJSaFlvR3QtcjNCTG1reS1tUlJIa3FNVkRTSUxCdmNremJWdVgtRThiNWduNXBBVVAxQnoxR2JGaWZjNEhidDBZU1FhNTBmQk9DcnRSWDNrZkNCaFhDVzZiZHhuTnR6cE45Wnl6ak84MFlnc0hfUHJBSmdBLVlDaUJVcjg3VFZMOFRZQkN2bU9RUjlfMHRDU25OYWZZSUVsdWw1M0V5d2NLamJqM29EZC1YU3AzUEp2N3JFY2RoREVXYktGSkJBdWoycFlIQUE?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">NSE, BSE holiday today: Is the Indian stock market closed for Christmas 2026? - India Today</a></td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxOWUhiNW1iOVJZVkZGOXpfNDZYZFY3eW03MXdWTXYyTzZ4UlVwNVhPYVFGMUwwOW01SU80TURidTYwWDlRT0tpVE0yOWFDN3FpUDAyclBZSXVRZGpZWlQxSHBXeE9ENUp0X1Vjem90U0w5UzE3N01tb3VxdmxHaDlTOVYzYU1iaVJHdXJsdEZDRnpWWEZXcEhucjVxRnRCcHhrNUx5NndZVG1CLUNIamM5bktlVU1wdndKX2NXRmNVRnRsVThPWFo4aE9nX0lKTHEyWFU5dG5fOUVHd9IB3wFBVV95cUxNYjNRbmpvOFd6djRVZkRzZ1FSUmhZb0d0LXIzQkxta3ktbVJSSGtxTVZEU0lMQnZja3piVnVYLUU4YjVnbjVwQVVQMUJ6MUdiRmlmYzRIYnQwWVNRYTUwZkJPQ3J0Ulgza2ZDQmhYQ1c2YmR4bk50enBOOVp5empPODBZZ3NIX1ByQUpnQS1ZQ2lCVXI4N1RWTDhUWUJDdm1PUVI5XzB0Q1NuTmFmWUlFbHVsNTNFeXdjS2piajNvRGQtWFNwM1BKdjdyRWNkaERFV2JLRkpCQXVqMnBZSEFB?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">NSE, BSE holiday today: Is the Indian stock market closed for Christmas 2026? - India Today</a></td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Fast Moving Consumer Goods</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">6 holdings</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
             </tr>
             <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#F9F9F9">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">6</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">4</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">25/12/2026 08:55</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxPWmw5SGlac3hVMjNVNGpBdEkzMk5FTHRQOHJ6QXp1QWdMNGh2V19NTjlvaWRRZk52aHNHWE1jTldsc2NJQnE4d25sR1REanloc0R4S3gxdllRZmJPNlZPaHhwQ2xQMHhPSVlNR25BLXZ3VkFVdkV1VmV6RERneGduZTRJMWF0eFF0MlFqVDZxU1VFTGZYZ1ZjR2hteW9fZW5fbDBqN0N6R1Q3U29iZ3NfUE1aSFZ6REgxU0lPeVdkd2IyNHV3bWNvVmJOeWdlRFo1Tnc?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Domestic stock, commodity markets shut for Christmas; trading to resume on December 28 - ANI News</a></td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
@@ -206,16 +215,7 @@
               <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
             </tr>
             <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#FFFFFF">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">7</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">23/12/2026 17:15</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVHBOQk5VRWxWbTRNS0tzZ2gzVGRKLWV0bUVJLWFnVUJZbVFYaW12OTlsMkxvbkkzYUVXZmxETEdfWVM0Wm4wMTZZQUZEODJwZTNma2ZjcVpXejF2ZG9Sdm5uaTRkUDBGMDBMNlg0WFlFR1FRTDV1TTJybEpDRWhtTDBRZlEweFRrTDFMbjAtdllfWW1TSGtwSzZ6dDZqRFZjRVpCM2RrLWVKRXV4NDRLWXdvRW50Ymdxc1VFbC10dWlfbW9EN2ttTXc0UW9EbHlXLXpUSVJHNFd0dw?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Closing Bell 23 December 2026: Sensex Snaps Two-Day Losing Streak, Gains 134 Points; Nifty Above 25,500 - Kota</a></td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Fast Moving Consumer Goods</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">6 holdings</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
-            </tr>
-            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#F9F9F9">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">8</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">5</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">25/12/2026 15:47</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQTV9lMWFYOVFydnJOWkdBOU1ZMVNkQkt6OVdYUFZfc1BHeExZZHhROXZlTFdPa1F2d3VJNTE1NUxTRGNrUTU5c3dSUTlTZGc1OF9OMVZqbFR2dWlIN3JKcHdiUm1nSGVHYk1wT01STjlqSFEtd0gzdnYtZG1fZG9vVUFpd24wWjBR?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">CY2026: Performance of Healthcare IPOs in India - The Financial World</a></td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
@@ -223,31 +223,13 @@
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">6 holdings</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
             </tr>
-            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#FFFFFF">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">9</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">24/12/2026 12:20</td>
+            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#F9F9F9">
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">6</td>
+              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">26/12/2026 12:20</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNSmxaNUxpT2wtdzdBOEMwZ18tbzhmM3NVOXN1RXlaTy1wR1N2SmZRb0RKSlZPSUpvRnhxaTlHQnBpYXV5X2RhNHNlYnEtYjctblphSkpUbWJHRDRoRWZwY3ZXMmMwRlBYZWR2TFhMcUhHU0lOd19VVmY4a0pxYUF2djNyOWp0TE9Rc0E?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Top 14 Pharma Stocks To Buy In India December 2026 - Samco</a></td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Healthcare</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">6 holdings</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
-            </tr>
-            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#F9F9F9">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">10</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">24/12/2026 06:42</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1tWXR5WUcwLUJtWktRSHZKU0tCZ05hXzlZcTRaY3I1VEtxbEVuSUJIRGNGNFpEY3lNTGE3TVNfZTRkTEhPMzlMZFBsRGl3SVF1RlV5V1BzS1FLWWVlZmlPVlNWTmRfZURCQ2twWFRSQVNXcEFBZTJIMHdiQQ?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Sumitomo Chemical India Ltd. Market Cap – NSE:SUMICHEM - TradingView</a></td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Chemicals</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">5 holdings</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
-            </tr>
-            <tr class="news-row" data-impact="LOW" data-category="Sector News" style="background:#FFFFFF">
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;color:#888;">11</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;white-space:nowrap;">24/12/2026 11:56</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:12px;"><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTFBvM2pMTm0wQ0k4eXdUXzVsUGJhM2djVlpXSUxCVjY0YUdSU0J2WFlVS2dkRlhiUl9IRThwVk5NQWpWdXIwMzRPYVZUZ1I2X1pOY1hiUHVkN09VT2pONkk1XzFlM0FyaUtBWjhCMUlXYmV2amE0ZlpibjQyRmstUQ?oc=5" target="_blank" rel="noopener" style="color:#1F3864;text-decoration:none;">Vinyl Chemicals (India) Limited Market Cap – NSE:VINYLINDIA - TradingView</a></td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">Sector News</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#444;">Chemicals</td>
-              <td style="padding:9px 12px;border-bottom:1px solid #eee;font-size:11px;color:#555;">5 holdings</td>
               <td style="padding:9px 12px;border-bottom:1px solid #eee;"><span style="background:#E7F1FF;color:#0D6EFD;border:1px solid #0D6EFD;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:700;">LOW</span></td>
             </tr></tbody></table>
 </div>
